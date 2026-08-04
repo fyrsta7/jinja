@@ -901,16 +901,17 @@ def do_truncate(
     if leeway is None:
         leeway = env.policies["truncate.leeway"]
 
-    assert length >= len(end), f"expected length >= {len(end)}, got {length}"
+    end_len = len(end)
+    assert length >= end_len, f"expected length >= {end_len}, got {length}"
     assert leeway >= 0, f"expected leeway >= 0, got {leeway}"
 
     if len(s) <= length + leeway:
         return s
 
     if killwords:
-        return s[: length - len(end)] + end
+        return s[: length - end_len] + end
 
-    result = s[: length - len(end)].rsplit(" ", 1)[0]
+    result = s[: length - end_len].rsplit(" ", 1)[0]
     return result + end
 
 
